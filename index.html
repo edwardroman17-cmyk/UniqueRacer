@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique Racer Garage | Audio, Video, Fabricación y Modificación de Vehículos</title>
+<meta name="description" content="Audio y video automotriz, cajas acústicas a medida, consolas centrales y aéreas, molduras de puertas, alarmas y modificación de vehículos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* COLOCA AQUÍ LA RUTA DE TU IMAGEN PRINCIPAL SI LA USAS EN OTRAS SECCIONES */
+  --foto: url('');
+  --negro:#0b0b0c;--carbon:#161618;--carbon2:#1e1e21;--linea:#2b2b30;--rojo:#e5090f;--rojo2:#b00709;--hueso:#f4f2ee;--gris:#8d8d95;--wa:#25D366;
+  --display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--texto:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--negro);color:var(--hueso);font-family:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+.btn{display:inline-block;font:600 1rem var(--texto);padding:15px 28px;border-radius:15px;border:2px solid var(--rojo);background:var(--rojo);color:#fff;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:var(--rojo2);border-color:var(--rojo2);transform:translateY(-2px)}
+.btn.sec{background:transparent;border-color:#55555c}
+.btn.sec:hover{background:transparent;border-color:var(--hueso)}
+.btn[hidden]{display:none}
+
+/* Tercer color con gradiente sutil para el botón del Hero */
+.btn-hero-grad{
+  background:linear-gradient(135deg, #00F0FF 0%, #1a1c23 100%);
+  border:1.5px solid #4a4f5e;
+  color:var(--hueso);
+  box-shadow:0 6px 20px rgba(0,0,0,.45);
+}
+.btn-hero-grad:hover{
+  background:linear-gradient(135deg, #373c48 0%, #22252e 100%);
+  border-color:#72798f;
+  transform:translateY(-2px);
+}
+
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.2rem);text-transform:uppercase;line-height:.95}
+section{padding:96px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.cab p{max-width:42ch;color:var(--gris)}
+
+/* NAVBAR FLOTANTE */
+.flota{position:fixed;top:14px;left:0;right:0;z-index:40;padding:0 14px;pointer-events:none}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.pill{position:relative;pointer-events:auto;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(14,14,16,.38);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 10px 40px rgba(0,0,0,.45),0 0 26px rgba(229,9,15,.2);transition:background .3s}
+.flota.scrolled .pill{background:rgba(11,11,12,.62)}
+.pill::before,.pill::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 50%,rgba(229,9,15,.95) 72%,#ff7478 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:giro 4.5s linear infinite}
+.pill::after{padding:3px;filter:blur(8px);opacity:.95}
+@keyframes giro{to{--ang:360deg}}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marca img{width:40px;height:40px;border-radius:50%;background:var(--carbon2);object-fit:cover}
+.marca span{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.marca b{color:var(--rojo)}
+.menu{display:flex;gap:2px;list-style:none}
+.menu a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:500;color:#cfcfd4;white-space:nowrap;transition:background .2s,color .2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu a.activo{background:var(--rojo);color:#fff}
+.pill .btn{padding:9px 20px;border-radius:999px;font-size:.93rem;margin-left:6px;white-space:nowrap}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;color:#fff}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:currentColor;position:relative;margin:auto;transition:transform .25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 90px;overflow:hidden;background:#09090b}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  /* COLOCA AQUÍ LA RUTA DE TU IMAGEN DE FONDO DEL HERO */
+  background-image: url('/storage/emulated/0/Pictures/1797437054502.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.88) 0,rgba(5,5,6,.55) 45%,rgba(5,5,6,.1) 80%),linear-gradient(to top,var(--negro) 0,transparent 35%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;perspective:900px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.8rem,10.5vw,8.4rem);line-height:.9;text-transform:uppercase;letter-spacing:.02em}
+.hero h1 .racer-anim{
+  display:inline-block;
+  color:var(--rojo);
+  transform-style:preserve-3d;
+  animation:racerFondoFrente 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes racerFondoFrente{
+  0%{opacity:0;transform:translateZ(-600px) scale(0.25);filter:blur(8px)}
+  100%{opacity:1;transform:translateZ(0) scale(1);filter:blur(0)}
+}
+.hero .sub-garage{
+  display:block;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.6rem,4vw,2.8rem);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:#d0d0d6;
+  margin-top:6px;
+}
+.hero p{max-width:46ch;color:#d0d0d6;font-size:1.18rem;margin:24px 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* SERVICIOS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--carbon);border:1px solid var(--linea);border-radius:8px;padding:0;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--rojo);box-shadow:0 14px 34px rgba(229,9,15,.16)}
+.fw{position:relative;height:200px;overflow:hidden;background:var(--carbon2)}
+.card.grande .fw{height:270px}
+.fw i{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s}
+.card:hover .fw i{transform:scale(1.08)}
+.fw::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--carbon) 0,rgba(22,22,24,.15) 55%,transparent)}
+.tx{padding:16px 26px 26px;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.8rem;text-transform:uppercase;line-height:1;margin:6px 0 8px}
+.card p{color:var(--gris);font-size:.97rem}
+.card .ir{margin-top:auto;padding-top:16px;font-weight:600;color:var(--rojo)}
+.card.grande{grid-column:span 2}.card.grande h3{font-size:2.3rem}
+
+/* NOSOTROS */
+.nos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.nos .foto{aspect-ratio:4/5;border-radius:8px;background:var(--carbon2) var(--foto) center/cover no-repeat;border:1px solid var(--linea);position:relative;overflow:hidden}
+.nos .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,12,.7),transparent 45%)}
+.nos .foto span{position:absolute;left:20px;bottom:18px;z-index:1;font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase}
+.nos p{color:#b9b9c0;margin:20px 0}
+.valores{display:grid;gap:16px;margin-top:28px}
+.valores div{border-left:3px solid var(--rojo);padding-left:16px}
+.valores strong{font-family:var(--display);font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em}
+.valores p{margin:2px 0 0;font-size:.96rem}
+
+/* GALERIA */
+.galeria{background:var(--carbon);border-block:1px solid var(--linea)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal button{position:relative;aspect-ratio:4/3;border:1px solid var(--linea);border-radius:6px;background-color:var(--carbon2);background-size:cover;background-position:center;background-repeat:no-repeat;cursor:zoom-in;overflow:hidden;color:#fff;text-align:left;transition:border-color .25s,transform .25s}
+.gal button:hover{border-color:var(--rojo);transform:scale(1.015)}
+.gal button span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);font-family:var(--display);font-weight:600;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.abierto{display:grid}
+.lb div{width:min(960px,94vw);aspect-ratio:4/3;max-height:84vh;border-radius:8px;background-color:var(--carbon2);background-size:contain;background-position:center;background-repeat:no-repeat;border:1px solid var(--linea)}
+.lb p{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--display);font-size:1.5rem;text-transform:uppercase}
+
+/* UBICACION */
+.ubi{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:stretch}
+.info{background:var(--carbon);border:1px solid var(--linea);border-radius:8px;padding:34px 30px;display:flex;flex-direction:column;gap:22px}
+.info h3{font-family:var(--display);font-size:1.4rem;text-transform:uppercase;color:var(--rojo);line-height:1;margin-bottom:4px}
+.info p{color:#c9c9cf;white-space:pre-line}
+.mapa{border-radius:8px;border:1px solid var(--linea);min-height:340px;overflow:hidden;background:var(--carbon);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* REDES */
+.redes{background:var(--carbon);border-block:1px solid var(--linea)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.red{display:flex;flex-direction:column;gap:6px;padding:28px;border:1px solid var(--linea);border-radius:8px;background:var(--negro);text-decoration:none;transition:border-color .25s,transform .25s}
+a.red:hover{border-color:var(--rojo);transform:translateY(-4px)}
+.red svg{width:34px;height:34px;margin-bottom:10px}
+.red b{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;text-transform:uppercase}
+.red small{color:var(--gris);font-size:.95rem}
+.red em{font-style:normal;font-weight:600;color:var(--rojo);margin-top:8px}
+
+/* CONTACTO */
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.datos{display:grid;gap:14px;margin-top:26px}
+.datos a,.datos div{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--linea);border-radius:8px;text-decoration:none;background:var(--carbon)}
+.datos a:hover{border-color:var(--rojo)}
+.datos svg{width:24px;height:24px;fill:none;stroke:var(--rojo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.datos span{color:#c9c9cf}
+.formc{display:grid;gap:14px;background:var(--carbon);border:1px solid var(--linea);border-radius:8px;padding:30px}
+.formc label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+.formc input,.formc select,.formc textarea{width:100%;background:var(--negro);color:var(--hueso);border:1px solid var(--linea);border-radius:6px;padding:12px 14px;font:inherit}
+.formc textarea{min-height:100px;resize:vertical}
+.formc .btn{background:var(--wa);border-color:var(--wa);color:#06260f;font-weight:700}
+.formc .btn:hover{background:#1fb855;border-color:#1fb855}
+
+footer{padding:30px 0;text-align:center;color:var(--gris);font-size:.9rem;border-top:1px solid var(--linea)}
+
+/* WHATSAPP */
+.wa-flotante{position:fixed;right:20px;bottom:20px;z-index:50;width:66px;height:66px;border-radius:50%;background:var(--wa);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.55)}
+.wa-flotante svg{width:36px;height:36px;fill:#fff}
+.wa-flotante::before,.wa-flotante::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:onda 2s ease-out infinite}
+.wa-flotante::after{animation-delay:1s}
+@keyframes onda{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.2);opacity:0}}
+.wa-flotante.abierto::before,.wa-flotante.abierto::after{animation:none;opacity:0}
+.chat{position:fixed;right:20px;bottom:100px;z-index:50;width:min(370px,calc(100vw - 40px));max-height:min(580px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--carbon);border:1px solid var(--linea);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7);transform-origin:bottom right;transform:scale(.85) translateY(14px);opacity:0;visibility:hidden;transition:transform .22s,opacity .22s,visibility .22s}
+.chat.abierto{transform:none;opacity:1;visibility:visible}
+.chat-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--rojo)}
+.chat-cab img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:var(--carbon2);object-fit:cover}
+.chat-cab strong{display:block;font-family:var(--display);font-size:1.3rem;text-transform:uppercase;line-height:1}
+.chat-cab small{opacity:.92}
+.chat-cab button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.chat-cuerpo{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--negro)}
+.msg{max-width:86%;padding:10px 14px;border-radius:12px;font-size:.96rem;animation:entra .25s ease-out}
+.msg.bot{background:var(--carbon2);border:1px solid var(--linea);border-bottom-left-radius:3px;align-self:flex-start}
+.msg.yo{background:var(--rojo);border-bottom-right-radius:3px;align-self:flex-end}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opciones{display:flex;flex-direction:column;gap:8px;animation:entra .25s ease-out}
+.opciones button{text-align:left;font:500 .95rem var(--texto);color:var(--hueso);background:transparent;border:1.5px solid var(--rojo);border-radius:10px;padding:10px 14px;cursor:pointer}
+.opciones button:hover{background:var(--rojo)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linea);background:var(--carbon)}
+.chat-form[hidden]{display:none}
+.chat-form input{flex:1;min-width:0;background:var(--negro);color:var(--hueso);border:1px solid var(--linea);border-radius:8px;padding:11px 12px;font:inherit}
+.chat-form button{background:var(--rojo);color:#fff;border:0;border-radius:8px;padding:0 16px;font-weight:600;cursor:pointer}
+.enviar-wa{display:flex;align-items:center;justify-content:center;background:var(--wa);color:#06260f;font-weight:700;text-decoration:none;padding:13px 16px;border-radius:10px;animation:entra .25s ease-out}
+.reiniciar{background:none;border:0;color:var(--gris);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;align-self:center}
+
+/* El menú se mantiene completo en Laptop y PC; solo colapsa en móviles/tablets pequeñas */
+@media(max-width:820px){
+ .burger{display:block}.pill .btn{display:none}
+ .menu{position:absolute;top:calc(100% + 8px);left:14px;right:14px;flex-direction:column;padding:10px;border-radius:20px;background:rgba(11,11,12,.97);border:1px solid var(--linea);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+ .menu.abierto{opacity:1;visibility:visible;transform:none}
+ .menu a{padding:13px 16px;border-radius:12px}
+ .pill{position:relative}
+}
+@media(max-width:900px){
+ section{padding:64px 0}
+ .hero{padding:110px 0 70px}
+ .grid{grid-template-columns:1fr 1fr}.card.grande{grid-column:span 2}
+ .nos,.ubi,.cont{grid-template-columns:1fr}.nos .foto{aspect-ratio:16/10}
+ .gal{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .grid,.gal{grid-template-columns:1fr}.card.grande{grid-column:auto}.card{min-height:220px}
+ .marca span{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="flota" id="flota"><nav class="pill" aria-label="Principal">
+  <!-- COLOCA AQUÍ LA RUTA DE TU LOGO EN src="" -->
+  <a class="marca" href="#inicio"><img src="logounique.jpg" alt="Logo Unique Racer"><span>Unique <b>Racer</b></span></a>
+  <ul class="menu" id="menu">
+    <li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#ubicacion">Cómo llegar</a></li><li><a href="#redes">Redes</a></li><li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="btn" data-abrir-chat>Cotizar</button>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+</nav></div>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg" role="img" aria-label="Taller Unique Racer Garage"></div>
+  <div class="wrap" id="heroContent">
+    <h1>UNIQUE <span class="racer-anim">RACER</span><span class="sub-garage">GARAGE</span></h1>
+    <br>
+    <div class="btns">
+      <button class="btn btn-hero-grad" data-abrir-chat>Cotizar por WhatsApp</button>
+      <a class="btn sec" href="#galeria">Ver trabajos</a>
+    </div>
+  </div>
+</div>
+
+<section id="servicios"><div class="wrap">
+  <div class="cab"><h2>Lo que hacemos</h2><p>Elige un servicio y cuéntanos tu modelo. Te respondemos directo por WhatsApp.</p></div>
+  <div class="grid">
+    <button class="card grande" data-servicio="Audio y Video Automotriz">
+      <div class="fw" role="img" aria-label="Pantalla de vehículo con sistema multimedia">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA AUDIO Y VIDEO -->
+        <i style="background-image:url('audio.png')"></i>
+      </div>
+      <div class="tx"><h3>Todo en audio y video</h3><p>Cornetas, subwoofers, amplificadores, pantallas y todo lo necesario para el sistema de tu vehículo.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+    <button class="card" data-servicio="Cajas Acústicas a Medida">
+      <div class="fw" role="img" aria-label="Maletero con sistema de subwoofers">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA CAJAS ACÚSTICAS -->
+        <i style="background-image:url('cajaacustica.png')"></i>
+      </div>
+      <div class="tx"><h3>Cajas acústicas a medida</h3><p>Hechas para el espacio y el equipo de tu carro.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+    <button class="card" data-servicio="Consolas Centrales y Aéreas">
+      <div class="fw" role="img" aria-label="Tablero y consola de un vehículo">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA CONSOLAS -->
+        <i style="background-image:url('consola.png')"></i>
+      </div>
+      <div class="tx"><h3>Consolas centrales y aéreas</h3><p>Integran pantallas, controles y equipos con buen acabado.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+    <button class="card" data-servicio="Molduras de Puertas">
+      <div class="fw" role="img" aria-label="Panel de puerta con corneta">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA MOLDURAS -->
+        <i style="background-image:url('')"></i>
+      </div>
+      <div class="tx"><h3>Molduras de puertas</h3><p>Paneles para instalar cornetas y renovar el interior.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+    <button class="card" data-servicio="Alarmas y Seguridad">
+      <div class="fw" role="img" aria-label="Llave de vehículo con control remoto">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA ALARMAS -->
+        <i style="background-image:url('')"></i>
+      </div>
+      <div class="tx"><h3>Alarmas y seguridad</h3><p>Sistemas de seguridad con instalación profesional.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+    <button class="card" data-servicio="Modificación de Vehículos">
+      <div class="fw" role="img" aria-label="Vehículo modificado en el taller Unique Racer">
+        <!-- COLOCA AQUÍ LA RUTA DE TU IMAGEN PARA MODIFICACIÓN -->
+        <i style="background-image:url('modificación.png')"></i>
+      </div>
+      <div class="tx"><h3>Modificación de vehículos</h3><p>Cuéntanos qué quieres cambiar y lo hacemos realidad.</p><span class="ir">Cotizar este servicio →</span></div>
+    </button>
+  </div>
+</div></section>
+
+<section id="nosotros"><div class="wrap nos">
+  <div class="foto" role="img" aria-label="Interior del taller Unique Racer Garage"><span>Unique Racer Garage</span></div>
+  <div>
+    <h2>Quiénes somos</h2>
+    <p>Somos Unique Racer, un taller dedicado al audio, el video, la fabricación a medida y la modificación de vehículos. Trabajamos cada proyecto para que el carro suene fuerte y se vea como tú lo imaginas.</p>
+    <p>Más de 25 mil personas siguen nuestros trabajos en Instagram, donde publicamos cada proyecto que sale del taller.</p>
+    <div class="valores">
+      <div><strong>Hecho a tu medida</strong><p>Cajas, consolas y molduras diseñadas para tu modelo.</p></div>
+      <div><strong>Fabricación propia</strong><p>Fabricamos las piezas personalizadas en el taller.</p></div>
+      <div><strong>Todo en un solo lugar</strong><p>Audio, video, seguridad y modificaciones con el mismo equipo.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="galeria" id="galeria"><div class="wrap">
+  <div class="cab"><h2>Trabajos realizados</h2><p>Toca una imagen para verla en grande.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="ubicacion"><div class="wrap">
+  <div class="cab"><h2>Cómo llegar</h2><p>Ven a conocer el taller y ver tu proyecto en persona.</p></div>
+  <div class="ubi">
+    <div class="info">
+      <div><h3>Dirección</h3><p id="dir">7X8P+H3, Naguanagua 2005, Carabobo</p></div>
+      <div><h3>Horario</h3><p id="hor"></p></div>
+      <a class="btn" id="btnMapa" href="https://www.google.com/maps/search/?api=1&query=7X8P%2BH3%2C+Naguanagua+2005%2C+Carabobo" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="btn sec" id="btnUbi" href="#" target="_blank" rel="noopener">Pedir ubicación por WhatsApp</a>
+    </div>
+    <div class="mapa" id="mapa">
+      <iframe src="https://maps.google.com/maps?q=7X8P%2BH3,%20Naguanagua%202005,%20Carabobo&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Mapa de ubicación Unique Racer Garage" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</div></section>
+
+<section class="redes" id="redes"><div class="wrap">
+  <div class="cab"><h2>Nuestras redes</h2><p>Síguenos para ver los proyectos nuevos y las ideas para tu vehículo.</p></div>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<section id="contacto"><div class="wrap cont">
+  <div>
+    <h2>Contacto</h2>
+    <p style="color:var(--gris);margin-top:16px;max-width:40ch">Cuéntanos qué necesita tu vehículo y te respondemos por WhatsApp.</p>
+    <div class="datos" id="datos"></div>
+  </div>
+  <form class="formc" id="formc">
+    <label>Nombre<input id="cn" required maxlength="50" autocomplete="name"></label>
+    <label>Servicio<select id="cs"><option>Audio y Video Automotriz</option><option>Cajas Acústicas a Medida</option><option>Consolas Centrales y Aéreas</option><option>Molduras de Puertas</option><option>Alarmas y Seguridad</option><option>Modificación de Vehículos</option></select></label>
+    <label>Modelo y año del vehículo<input id="cv" required maxlength="60" placeholder="Ej: Toyota Corolla 2015"></label>
+    <label>Mensaje (opcional)<textarea id="cm" maxlength="400"></textarea></label>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+  </form>
+</div></section>
+</main>
+
+<footer>© <span id="anio"></span> Unique Racer Garage. Todos los derechos reservados.</footer>
+
+<div class="lb" id="lb" aria-label="Imagen ampliada"><div id="lbimg"></div><p id="lbt"></p></div>
+
+<div class="chat" id="chat" role="dialog" aria-label="Chat de WhatsApp Unique Racer">
+  <!-- COLOCA AQUÍ LA RUTA DE TU LOGO EN src="" -->
+  <div class="chat-cab"><img src="logounique.jpg" alt="Logo Unique Racer"><div><strong>Unique Racer</strong><small>Responde por WhatsApp</small></div><button id="cerrar" aria-label="Cerrar chat">×</button></div>
+  <div class="chat-cuerpo" id="cuerpo" aria-live="polite"></div>
+  <form class="chat-form" id="form" hidden>
+    <input id="vehiculo" type="text" placeholder="Ej: Toyota Corolla 2015" autocomplete="off" maxlength="60" aria-label="Modelo y año del vehículo" required>
+    <button type="submit">Listo</button>
+  </form>
+</div>
+<button class="wa-flotante" id="wa" aria-label="Abrir chat de WhatsApp" aria-expanded="false">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.19 1.62 6.01L4 29l8.2-1.58A12.05 12.05 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3zm0 21.97c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.87.94.97-4.74-.24-.39A9.9 9.9 0 0 1 6.1 15c0-5.46 4.46-9.9 9.94-9.9S26 9.54 26 15s-4.48 9.97-9.96 9.97zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+</button>
+
+<script>
+/* ====== CONFIGURACIÓN: edita solo este bloque ====== */
+const TELEFONO_VISIBLE  = "0412-4150681";
+const TELEFONO_WHATSAPP = "584124150681";
+const DIRECCION   = "7X8P+H3, Naguanagua 2005, Carabobo";
+const HORARIO     = "";  // Ej: "Lunes a viernes: 8:00 am – 5:00 pm\nSábados: 8:00 am – 1:00 pm"
+const MAPS_URL    = "https://www.google.com/maps/search/?api=1&query=7X8P%2BH3%2C+Naguanagua+2005%2C+Carabobo";
+const INSTAGRAM_URL = ""; // Enlace de Instagram
+const FACEBOOK_URL  = ""; // Opcional
+const TIKTOK_URL    = ""; // Opcional
+const EMAIL         = ""; // Opcional
+
+/* Galería: agrega la ruta de tus imágenes reales dentro de img: "" */
+const GALERIA = [
+  {t: "Cajas acústicas a medida", img: ""},
+  {t: "Molduras de puertas", img: ""},
+  {t: "Nuestro taller", img: ""},
+  {t: "Modificación de vehículos", img: ""},
+  {t: "Instalación y fabricación", img: ""},
+  {t: "Detalles y acabados", img: ""}
+];
+
+const SERVICIOS = [["🔊","Audio y Video Automotriz"],["📦","Cajas Acústicas a Medida"],["🚘","Consolas Centrales y Aéreas"],["🚪","Molduras de Puertas"],["🚨","Alarmas y Seguridad"],["🏎️","Modificación de Vehículos"]];
+const $=id=>document.getElementById(id);
+const wame=t=>"https://wa.me/"+TELEFONO_WHATSAPP+"?text="+encodeURIComponent(t);
+$('anio').textContent=new Date().getFullYear();
+
+/* navbar & efecto scroll en Hero */
+const flota=$('flota'),menu=$('menu'),burger=$('burger'),heroBg=$('heroBg'),heroContent=$('heroContent');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  flota.classList.toggle('scrolled',y>40);
+  if(y<window.innerHeight){
+    if(heroBg)heroBg.style.transform=`translateY(${y*0.35}px)`;
+    if(heroContent){
+      heroContent.style.transform=`translateY(${y*0.18}px)`;
+      heroContent.style.opacity=Math.max(0,1-(y/(window.innerHeight*0.85)));
+    }
+  }
+},{passive:true});
+
+burger.onclick=()=>{const o=menu.classList.toggle('abierto');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('abierto');burger.setAttribute('aria-expanded','false')});
+const links=[...menu.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('activo',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s)});
+
+/* galería */
+const bg=g=>g.img?`background-image:url('${g.img}')`:`background-image:none`;
+GALERIA.forEach(g=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.setAttribute('style',bg(g));
+  b.setAttribute('aria-label','Ver '+g.t);
+  b.innerHTML='<span></span>';
+  b.firstChild.textContent=g.t;
+  b.onclick=()=>{
+    $('lbimg').setAttribute('style',bg(g));
+    $('lbt').textContent=g.t;
+    $('lb').classList.add('abierto');
+  };
+  $('gal').appendChild(b);
+});
+$('lb').onclick=()=>$('lb').classList.remove('abierto');
+
+/* ubicación */
+$('dir').textContent=DIRECCION;
+$('hor').textContent=HORARIO||"Consulta nuestro horario por WhatsApp.";
+$('btnUbi').href=wame("Hola, Unique Racer. ¿Me pueden confirmar el horario de atención?");
+$('btnMapa').href=MAPS_URL;
+
+/* redes con colores originales */
+const ICO={
+  ig:`<svg viewBox="0 0 24 24">
+        <defs>
+          <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+            <stop offset="0%" stop-color="#fdf497"/>
+            <stop offset="5%" stop-color="#fdf497"/>
+            <stop offset="45%" stop-color="#fd5949"/>
+            <stop offset="60%" stop-color="#d6249f"/>
+            <stop offset="90%" stop-color="#285AEB"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#igGrad)" d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1012 14.5 2.5 2.5 0 0012 9.5zM17.2 6a1 1 0 110 2 1 1 0 010-2z"/>
+      </svg>`,
+  fb:`<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.5V8H7v3.5h2.5V22H14V11.5h2.8L17.3 8z"/></svg>`,
+  tt:`<svg viewBox="0 0 24 24">
+        <path fill="#25F4EE" d="M15.8 1.5h-3v13.2a2.8 2.8 0 11-2.8-2.8c.3 0 .6 0 .8.1V8.9a6 6 0 105.9 6V8.1A7.6 7.6 0 0019.8 9.5V6.4A4.5 4.5 0 0115.8 1.5z"/>
+        <path fill="#FE2C55" d="M17.2 2.5h-3v13.2a2.8 2.8 0 11-2.8-2.8c.3 0 .6 0 .8.1V9.9a6 6 0 105.9 6V9.1A7.6 7.6 0 0021.2 10.5V7.4A4.5 4.5 0 0117.2 2.5z"/>
+        <path fill="#FFFFFF" d="M16.5 2h-3v13.2a2.8 2.8 0 11-2.8-2.8c.3 0 .6 0 .8.1V9.4a6 6 0 105.9 6V8.6A7.6 7.6 0 0020.5 10V6.9A4.5 4.5 0 0116.5 2z"/>
+      </svg>`,
+  wa:`<svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.8-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 01-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.200 5.200 5.200 0 001.100 2.800c.1.200 2 3.100 4.900 4.300 1.800.7 2.500.8 3.400.6.600-.1 1.700-.7 1.900-1.400.2-.7.200-1.200.2-1.400-.1-.1-.3-.2-.5-.3z"/></svg>`
+};
+const R=[];
+R.push({i:ICO.ig,n:"Instagram",s:"25.8 mil seguidores · 822 publicaciones",u:INSTAGRAM_URL,c:"Síguenos"});
+if(FACEBOOK_URL)R.push({i:ICO.fb,n:"Facebook",s:"Novedades y proyectos",u:FACEBOOK_URL,c:"Visitar"});
+if(TIKTOK_URL)R.push({i:ICO.tt,n:"TikTok",s:"Videos de nuestros trabajos",u:TIKTOK_URL,c:"Ver videos"});
+R.push({i:ICO.wa,n:"WhatsApp",s:"Cotiza tu proyecto",u:wame("Hola, Unique Racer. Quiero información sobre sus servicios."),c:"Escríbenos"});
+R.forEach(r=>{
+  const e=document.createElement(r.u?'a':'div');
+  e.className='red';
+  if(r.u){e.href=r.u;e.target='_blank';e.rel='noopener'}
+  e.innerHTML=r.i+'<b></b><small></small>'+(r.u?'<em></em>':'');
+  e.querySelector('b').textContent=r.n;
+  e.querySelector('small').textContent=r.s;
+  if(r.u)e.querySelector('em').textContent=r.c;
+  $('rgrid').appendChild(e);
+});
+
+/* contacto */
+const IC={tel:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 22s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg>'};
+const D=[`<a href="tel:+${TELEFONO_WHATSAPP}">${IC.tel}<span>${TELEFONO_VISIBLE}</span></a>`];
+if(EMAIL)D.push(`<a href="mailto:${EMAIL}">${IC.mail}<span>${EMAIL}</span></a>`);
+if(DIRECCION)D.push(`<div>${IC.pin}<span></span></div>`);
+$('datos').innerHTML=D.join('');
+if(DIRECCION)$('datos').lastChild.querySelector('span').textContent=DIRECCION;
+
+$('formc').onsubmit=e=>{
+  e.preventDefault();
+  const m=$('cm').value.trim();
+  const t=`Hola, Unique Racer. Soy ${$('cn').value.trim()}. Me interesa el servicio de *${$('cs').value}* para mi vehículo: ${$('cv').value.trim()}.`+(m?` ${m}`:'');
+  window.open(wame(t),'_blank','noopener');
+};
+
+/* chat */
+const chat=$('chat'),cuerpo=$('cuerpo'),form=$('form'),inp=$('vehiculo'),wa=$('wa');let servicio="",iniciado=false;
+const bajar=()=>cuerpo.scrollTop=cuerpo.scrollHeight;
+function msg(t,q){const d=document.createElement('div');d.className='msg '+q;d.textContent=t;cuerpo.appendChild(d);bajar()}
+function iniciar(){cuerpo.innerHTML="";form.hidden=true;servicio="";
+msg("¡Hola! 👋 Somos Unique Racer. ¿Qué servicio de estos te interesa para tu vehículo?","bot");
+const box=document.createElement('div');box.className='opciones';
+SERVICIOS.forEach(([ic,n])=>{const b=document.createElement('button');b.type='button';b.textContent=ic+' '+n;b.onclick=()=>elegir(n,ic,box);box.appendChild(b)});cuerpo.appendChild(box);bajar()}
+function elegir(n,ic,box){servicio=n;box.remove();msg(ic+" "+n,"yo");
+setTimeout(()=>{msg("¡Excelente elección! ¿Qué modelo y año es tu vehículo?","bot");form.hidden=false;inp.value="";inp.focus()},350)}
+form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;form.hidden=true;msg(v,"yo");
+const url=wame(`Hola, Unique Racer. Me interesa el servicio de *${servicio}* para mi vehículo: ${v}. ¿Me pueden dar más información y cotización?`);
+setTimeout(()=>{msg("¡Perfecto! Envía tu consulta y te respondemos por WhatsApp.","bot");
+const a=document.createElement('a');a.className='enviar-wa';a.href=url;a.target='_blank';a.rel='noopener';a.textContent="Enviar consulta a WhatsApp";cuerpo.appendChild(a);
+const r=document.createElement('button');r.className='reiniciar';r.type='button';r.textContent="Elegir otro servicio";r.onclick=iniciar;cuerpo.appendChild(r);bajar()},350)});
+function abrir(s){chat.classList.add('abierto');wa.classList.add('abierto');wa.setAttribute('aria-expanded','true');
+if(!iniciado||s){iniciar();iniciado=true}
+if(s){const ic=(SERVICIOS.find(x=>x[1]===s)||[""])[0];elegir(s,ic,cuerpo.querySelector('.opciones'))}}
+function cerrar(){chat.classList.remove('abierto');wa.classList.remove('abierto');wa.setAttribute('aria-expanded','false')}
+wa.onclick=()=>chat.classList.contains('abierto')?cerrar():abrir();
+$('cerrar').onclick=cerrar;
+document.querySelectorAll('[data-abrir-chat]').forEach(b=>b.onclick=()=>abrir());
+document.querySelectorAll('[data-servicio]').forEach(b=>b.onclick=()=>abrir(b.dataset.servicio));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();$('lb').classList.remove('abierto')}});
+</script>
+</body>
+</html>
